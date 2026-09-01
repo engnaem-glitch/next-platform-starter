@@ -5,8 +5,14 @@ import { Markdown } from 'components/markdown';
 import { RandomQuote } from 'components/random-quote';
 import { getNetlifyContext } from 'utils';
 
+const agentExplainer = `
+This site now ships with an **AI agent** powered by Claude. It streams its answers and uses real tools
+(live weather, current time, exact math) from a Next.js Route Handler — see \`app/api/agent/route.js\`.
+Set the \`ANTHROPIC_API_KEY\` environment variable, then try it out:
+`;
+
 const contextExplainer = `
-The card below is rendered on the server based on the value of \`process.env.CONTEXT\` 
+The card below is rendered on the server based on the value of \`process.env.CONTEXT\`
 ([docs](https://docs.netlify.com/configure-builds/environment-variables/#build-metadata)):
 `;
 
@@ -32,6 +38,12 @@ export default function Page() {
                 <p className="mb-6 text-lg">Get started with Next.js and Netlify in seconds.</p>
                 <Link href="https://docs.netlify.com/frameworks/next-js/overview/" className="btn btn-lg sm:min-w-64">
                     Read the Docs
+                </Link>
+            </section>
+            <section className="flex flex-col gap-4">
+                <Markdown content={agentExplainer} />
+                <Link href="/agent" className="btn sm:min-w-64 sm:self-start">
+                    Chat with the AI Agent
                 </Link>
             </section>
             {!!ctx && (

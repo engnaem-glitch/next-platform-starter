@@ -8,6 +8,24 @@ In this site, Netlify Core Primitives are used both implictly for running Next.j
 
 Implicit usage means you're using any Next.js functionality and everything "just works" when deployed - all the plumbing is done for you. Explicit usage is framework-agnostic and typically provides more features than what Next.js exposes.
 
+## AI Agent
+
+The site includes an AI agent at [`/agent`](https://nextjs-platform-starter.netlify.app/agent), built with the [Claude API](https://docs.claude.com/en/api/messages). It runs an agentic tool-use loop inside a Next.js Route Handler (`app/api/agent/route.js`) and streams its progress — text and tool calls — to the browser over server-sent events.
+
+Built-in tools (see `lib/agent-tools.js`):
+
+- **`get_weather`** — live weather + 3-day forecast for any place, via the free [Open-Meteo](https://open-meteo.com/) API (no key needed)
+- **`get_current_time`** — current date/time in any IANA timezone
+- **`calculate`** — exact math via a safe expression parser (no `eval`)
+
+### Setup
+
+1. Get an API key from the [Anthropic Console](https://console.anthropic.com/).
+2. Set the `ANTHROPIC_API_KEY` environment variable:
+   - **Locally**: copy `.env.example` to `.env.local` and fill in the key.
+   - **On Netlify**: add it under **Site configuration → Environment variables**.
+3. Optionally set `AGENT_MODEL` to use a different Claude model (defaults to `claude-opus-5`).
+
 ## Deploying to Netlify
 
 This site requires [Netlify Next Runtime v5](https://docs.netlify.com/frameworks/next-js/overview/) for full functionality. That version is now being gradually rolled out to all Netlify accounts.
