@@ -34,6 +34,12 @@ export default function Page() {
                     Read the Docs
                 </Link>
             </section>
+            <section>
+                <Link href="/projects" className="block bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl p-6 text-center transition-colors">
+                    <div className="text-2xl font-bold mb-1">نظام إدارة المشاريع</div>
+                    <div className="text-indigo-200 text-sm">تتبع مشاريعك، مهامك، وسجلاتك اليومية والدفعات المالية</div>
+                </Link>
+            </section>
             {!!ctx && (
                 <section className="flex flex-col gap-4">
                     <Markdown content={contextExplainer} />
